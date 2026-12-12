@@ -1,0 +1,65 @@
+/* ---------- 关键帧 ---------- */
+@keyframes rt-card-sheen { to { transform: translateX(100%); } }
+@keyframes rt-quote-pulse { 0%, 100% { border-left-color: var(--rt-quote-line); } 50% { border-left-color: rgba(var(--rt-accent-rgb), .65); } }
+@keyframes rt-dot-fade { 0%, 80%, 100% { opacity: .24; } 40% { opacity: .95; } }
+@keyframes rt-shimmer { to { transform: translateX(100%); } }
+@keyframes rt-soft-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes rt-text-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes rt-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-2px); } }
+@keyframes rt-draw { from { stroke-dasharray: 24; stroke-dashoffset: 24; } to { stroke-dasharray: 24; stroke-dashoffset: 0; } }
+@keyframes rt-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.16); } 100% { transform: scale(1); } }
+@keyframes rt-pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes rt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rt-fade-out { to { opacity: 0; } }
+@keyframes rt-panel-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes rt-panel-out { to { opacity: 0; transform: translateY(6px) scale(.98); } }
+@keyframes rt-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes rt-sheet-out { to { transform: translateY(100%); } }
+@keyframes rt-row-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes rt-toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rt-toast-out { to { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- 动效档位：中等 ---------- */
+:root[data-rt-motion="medium"] { --rt-spring: var(--rt-ease); }
+:root[data-rt-motion="medium"] .rt-box { transition: background-color .18s ease, border-color .18s ease; }
+:root[data-rt-motion="medium"] .rt-box[data-state="error"],
+:root[data-rt-motion="medium"] .rt-box[data-state="loading"],
+:root[data-rt-motion="medium"] .rt-box[data-state="same"] .rt-brand .rt-icon path { animation: none; }
+:root[data-rt-motion="medium"][data-rt-style="card"] .rt-box[data-state="loading"]::after { display: none; }
+
+:root[data-rt-motion="medium"] .rt-box[data-state="loading"] .rt-brand .rt-icon { animation: none; }
+:root[data-rt-motion="medium"] .rt-box[data-state="loading"] .rt-dots i { animation: none; opacity: .75; }
+:root[data-rt-motion="medium"] .rt-skel i::after { display: none; animation: none; }
+:root[data-rt-motion="medium"] .rt-skel { animation: rt-soft-pulse 1.4s ease-in-out infinite; }
+
+:root[data-rt-motion="medium"] .rt-body { animation: rt-fade .18s ease both; }
+:root[data-rt-motion="medium"] .rt-body-wrap,
+:root[data-rt-motion="medium"] .rt-box[data-view="original"] .rt-body-clip { transition: none; }
+
+:root[data-rt-motion="medium"] .rt-tools { transition: none; }
+:root[data-rt-motion="medium"] .rt-tools .rt-ibtn {
+    transform: none;
+    transition: opacity .15s ease, background-color .14s ease, color .14s ease;
+    transition-delay: 0s !important;
+}
+:root[data-rt-motion="medium"] .rt-ibtn .rt-icon { transition: none; transform: none !important; }
+:root[data-rt-motion="medium"] .rt-ibtn.rt-ok { animation: none; }
+
+:root[data-rt-motion="medium"] :is(.rt-tab-ind, .rt-seg-thumb) { transition-duration: .18s; }
+:root[data-rt-motion="medium"] .rt-switch::after { transition: transform .18s var(--rt-ease); }
+:root[data-rt-motion="medium"] .rt-page > * { animation: none; }
+:root[data-rt-motion="medium"] .rt-page { animation: rt-fade .18s ease both; }
+:root[data-rt-motion="medium"] .rt-toast { animation: rt-fade .18s ease; }
+:root[data-rt-motion="medium"] .rt-toast.rt-out { animation: rt-fade-out .16s ease-in forwards; }
+
+/* ---------- 动效档位：无动画 / 系统「减少动态效果」 ---------- */
+:root[data-rt-motion="off"][data-rt-style="card"] .rt-box[data-state="loading"]::after { display: none; }
+:root[data-rt-motion="off"] :is(.rt-box, .rt-overlay, .rt-toast-host, .rt-expand-btn, .rt-inline-btn),
+:root[data-rt-motion="off"] :is(.rt-box, .rt-overlay, .rt-toast-host, .rt-expand-btn, .rt-inline-btn) *,
+:root[data-rt-motion="off"] :is(.rt-box, .rt-overlay, .rt-toast-host, .rt-expand-btn, .rt-inline-btn)::before,
+:root[data-rt-motion="off"] :is(.rt-box, .rt-overlay, .rt-toast-host, .rt-expand-btn, .rt-inline-btn)::after,
+:root[data-rt-motion="off"] :is(.rt-box, .rt-overlay, .rt-toast-host, .rt-expand-btn, .rt-inline-btn) *::before,
+:root[data-rt-motion="off"] :is(.rt-box, .rt-overlay, .rt-toast-host, .rt-expand-btn, .rt-inline-btn) *::after {
+    animation: none !important;
+    transition: none !important;
+}

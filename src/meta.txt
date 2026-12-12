@@ -1,0 +1,34 @@
+// ==UserScript==
+// @name         Reddit 原生翻译 (官方移动端接口 · 悬停 / 自动翻译)
+// @name:en      Reddit Native Translator (Official Mobile API · Hover / Auto)
+// @namespace    https://github.com/Noctyn/reddit-native-translator
+// @homepageURL  https://github.com/Noctyn/reddit-native-translator
+// @supportURL   https://github.com/Noctyn/reddit-native-translator/issues
+// @updateURL    https://raw.githubusercontent.com/Noctyn/reddit-native-translator/main/reddit-mobile-translate.user.js
+// @downloadURL  https://raw.githubusercontent.com/Noctyn/reddit-native-translator/main/reddit-mobile-translate.user.js
+// @version      {{VERSION}}
+// @description  使用 Reddit 官方移动端 GraphQL 翻译接口（gql-fed.reddit.com）为网页版 Reddit（Shreddit & Old Reddit）提供帖子标题、正文与评论的悬停/自动翻译；默认双语对照、Reddit 原生融入排版、标题与图注分离渲染、本地持久化缓存，零第三方 API Key。
+// @description:en Translate Reddit web posts and comments using Reddit's official Android GraphQL translation API (gql-fed.reddit.com). Hover or auto-translate with native/card/quote styles, bilingual/replace/original modes, and persistent LRU cache.
+// @author       Noctyn
+// @license      MIT
+// @match        https://www.reddit.com/*
+// @match        https://old.reddit.com/*
+// @match        https://sh.reddit.com/*
+// @match        https://new.reddit.com/*
+// @exclude      https://www.reddit.com/auth/*
+// @exclude      https://www.reddit.com/login*
+// @exclude      https://www.reddit.com/register*
+// @exclude      https://www.reddit.com/account/*
+// @icon         https://www.redditstatic.com/desktop2x/img/favicon/favicon-32x32.png
+// @grant        GM_xmlhttpRequest
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_deleteValue
+// @grant        GM_registerMenuCommand
+// @grant        GM_addValueChangeListener
+// @grant        window.onurlchange
+// @connect      www.reddit.com
+// @connect      gql-fed.reddit.com
+// @run-at       document-idle
+// @noframes
+// ==/UserScript==

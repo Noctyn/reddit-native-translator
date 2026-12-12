@@ -1,0 +1,74 @@
+/* 加载中三点渐隐 + Reddit 原生中性骨架屏 */
+.rt-dots { display: inline-flex; gap: 3px; margin-left: 2px; }
+.rt-dots i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--rt-muted);
+    animation: rt-dot-fade 1.2s ease-in-out infinite;
+}
+.rt-dots i:nth-child(2) { animation-delay: .18s; }
+.rt-dots i:nth-child(3) { animation-delay: .36s; }
+
+.rt-skel { display: grid; gap: 7px; margin: 7px 0 3px; }
+.rt-skel i {
+    position: relative;
+    display: block;
+    height: 10px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+    background: rgba(var(--rt-fg-rgb), .07);
+}
+.rt-skel i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(var(--rt-fg-rgb), .10) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: rt-shimmer 1.5s ease-in-out infinite;
+}
+.rt-skel i:nth-child(2n):not(:last-child) { width: 88%; }
+.rt-skel i:last-child:not(:first-child) { width: 54%; }
+
+/* 外观 1（默认）：原生融入 —— 轻薄克制的骨架线条 */
+:root:not([data-rt-style]) .rt-skel,
+:root[data-rt-style="native"] .rt-skel {
+    gap: 8px;
+    margin: 6px 0 2px;
+}
+:root:not([data-rt-style]) .rt-skel i,
+:root[data-rt-style="native"] .rt-skel i {
+    height: 9px;
+    width: 94%;
+    border-radius: 4px;
+    background: rgba(var(--rt-fg-rgb), .065);
+}
+:root:not([data-rt-style]) .rt-skel i:nth-child(2n):not(:last-child),
+:root[data-rt-style="native"] .rt-skel i:nth-child(2n):not(:last-child) { width: 80%; }
+:root:not([data-rt-style]) .rt-skel i:last-child:not(:first-child),
+:root[data-rt-style="native"] .rt-skel i:last-child:not(:first-child) { width: 48%; }
+:root:not([data-rt-style]) .rt-skel i:nth-child(2)::after,
+:root[data-rt-style="native"] .rt-skel i:nth-child(2)::after { animation-delay: .10s; }
+:root:not([data-rt-style]) .rt-skel i:nth-child(3)::after,
+:root[data-rt-style="native"] .rt-skel i:nth-child(3)::after { animation-delay: .20s; }
+
+/* 外观 2：柔和卡片 */
+:root[data-rt-style="card"] .rt-skel { gap: 8px; margin: 8px 0 2px; }
+:root[data-rt-style="card"] .rt-skel i {
+    height: 11px;
+    border-radius: 6px;
+    background: rgba(var(--rt-fg-rgb), .075);
+}
+:root[data-rt-style="card"] .rt-skel i::after { animation-duration: 1.55s; }
+:root[data-rt-style="card"] .rt-skel i:nth-child(2)::after { animation-delay: .09s; }
+:root[data-rt-style="card"] .rt-skel i:nth-child(3)::after { animation-delay: .18s; }
+
+/* 外观 3：引用线框 */
+:root[data-rt-style="quote"] .rt-skel i {
+    height: 9px;
+    border-radius: 4px;
+    background: rgba(var(--rt-fg-rgb), .07);
+}
+:root[data-rt-style="quote"] .rt-skel i:nth-child(2)::after { animation-delay: .08s; }
+:root[data-rt-style="quote"] .rt-skel i:nth-child(3)::after { animation-delay: .16s; }

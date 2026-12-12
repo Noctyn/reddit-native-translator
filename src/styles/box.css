@@ -1,0 +1,705 @@
+:root {
+    /* Reddit RPL 交互蓝（主交互）与品牌橙红（仅作点缀） */
+    --rt-accent-rgb: 0, 69, 172;
+    --rt-accent-ink-rgb: 0, 69, 172;
+    --rt-on-accent: #ffffff;
+    --rt-brand-orange: #ff4500;
+
+    /* 中性色基础三元组（Old Reddit 及透明度计算兜底） */
+    --rt-fg-rgb: 15, 26, 28;
+    --rt-muted-rgb: 87, 111, 118;
+    --rt-border-rgb: 229, 235, 238;
+    --rt-line-rgb: 204, 214, 221;
+    --rt-surface-rgb: 255, 255, 255;
+    --rt-sub-surface-rgb: 246, 248, 249;
+    --rt-danger-rgb: 217, 48, 37;
+    --rt-success-rgb: 1, 135, 95;
+
+    /* 语义色：优先复用 Shreddit 原生 CSS 变量，自动贴合 Reddit 当前皮肤 */
+    --rt-fg: var(--color-neutral-content-strong, rgb(var(--rt-fg-rgb)));
+    --rt-body-fg: var(--color-neutral-content, rgb(var(--rt-fg-rgb)));
+    --rt-muted: var(--color-neutral-content-weak, rgb(var(--rt-muted-rgb)));
+    --rt-surface: var(--color-neutral-background, rgb(var(--rt-surface-rgb)));
+    --rt-surface-sub: var(--color-neutral-background-weak, rgb(var(--rt-sub-surface-rgb)));
+    --rt-border: var(--color-neutral-border-weak, rgb(var(--rt-border-rgb)));
+    --rt-hairline: rgba(var(--rt-fg-rgb), .09);
+    --rt-hover-bg: var(--color-neutral-background-hover, rgba(var(--rt-fg-rgb), .06));
+    --rt-pill-bg: var(--color-secondary-background, rgba(var(--rt-fg-rgb), .06));
+    --rt-pill-hover: var(--color-secondary-background-hover, rgba(var(--rt-fg-rgb), .11));
+    --rt-pill-active: rgb(var(--rt-surface-rgb));
+    --rt-pill-shadow: 0 1px 2px rgba(15, 26, 28, .12), 0 0 0 1px rgba(15, 26, 28, .05);
+    --rt-quote-line: rgba(var(--rt-muted-rgb), .42);
+    --rt-quote-bg: rgba(var(--rt-fg-rgb), .028);
+
+    --rt-backdrop: rgba(0, 0, 0, .48);
+    --rt-dialog-shadow: 0 12px 32px rgba(15, 26, 28, .20), 0 0 0 1px rgba(15, 26, 28, .08);
+    --rt-toast-bg: #131f23;
+    --rt-toast-fg: #ffffff;
+    --rt-toast-border: rgba(255, 255, 255, .10);
+
+    --rt-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --rt-ease: cubic-bezier(.22, 1, .36, 1);
+    --rt-spring: cubic-bezier(.28, 1.28, .58, 1);
+}
+
+:root[data-rt-theme="dim"] {
+    --rt-fg-rgb: 238, 241, 243;
+    --rt-muted-rgb: 155, 168, 176;
+    --rt-border-rgb: 46, 56, 62;
+    --rt-line-rgb: 66, 78, 86;
+    --rt-surface-rgb: 20, 26, 30;
+    --rt-sub-surface-rgb: 28, 36, 41;
+    --rt-danger-rgb: 255, 92, 92;
+    --rt-success-rgb: 46, 204, 143;
+
+    --rt-hairline: rgba(238, 241, 243, .10);
+    --rt-pill-bg: rgba(238, 241, 243, .08);
+    --rt-pill-hover: rgba(238, 241, 243, .14);
+    --rt-pill-active: rgb(42, 52, 58);
+    --rt-pill-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    --rt-quote-line: rgba(155, 168, 176, .45);
+    --rt-quote-bg: rgba(238, 241, 243, .035);
+
+    --rt-backdrop: rgba(0, 0, 0, .58);
+    --rt-dialog-shadow: 0 14px 36px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .09);
+    --rt-toast-bg: #223237;
+    --rt-toast-fg: #eef1f3;
+    --rt-toast-border: rgba(255, 255, 255, .12);
+}
+
+:root[data-rt-theme="dark"] {
+    --rt-fg-rgb: 238, 241, 243;
+    --rt-muted-rgb: 139, 162, 173;
+    --rt-border-rgb: 38, 44, 48;
+    --rt-line-rgb: 56, 65, 72;
+    --rt-surface-rgb: 14, 17, 19;
+    --rt-sub-surface-rgb: 24, 28, 31;
+    --rt-danger-rgb: 255, 92, 92;
+    --rt-success-rgb: 46, 204, 143;
+
+    --rt-hairline: rgba(238, 241, 243, .10);
+    --rt-pill-bg: rgba(238, 241, 243, .08);
+    --rt-pill-hover: rgba(238, 241, 243, .14);
+    --rt-pill-active: rgb(38, 45, 50);
+    --rt-pill-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+    --rt-quote-line: rgba(139, 162, 173, .45);
+    --rt-quote-bg: rgba(238, 241, 243, .035);
+
+    --rt-backdrop: rgba(0, 0, 0, .66);
+    --rt-dialog-shadow: 0 16px 40px rgba(0, 0, 0, .68), 0 0 0 1px rgba(255, 255, 255, .10);
+    --rt-toast-bg: #1e2a30;
+    --rt-toast-fg: #eef1f3;
+    --rt-toast-border: rgba(255, 255, 255, .12);
+}
+
+/* 替换模式下隐藏原文节点 */
+[data-rt-view="translation"],
+.rt-preview-orig[data-rt-view="translation"] {
+    display: none !important;
+}
+
+/* 可选行内「翻译」按钮：未开启时完全隐藏 */
+:root[data-rt-inline-btn="off"] .rt-inline-btn-wrap {
+    display: none !important;
+}
+
+.rt-inline-btn-wrap-post {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+.rt-inline-btn-wrap-comment {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    margin: 4px 0 2px;
+}
+
+.rt-old-li {
+    display: inline-block;
+}
+
+/* Reddit button-plain 风格行内按钮 */
+.rt-inline-btn {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    background: var(--rt-pill-bg);
+    color: var(--rt-muted);
+    font: 600 12px/16px var(--rt-font);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.rt-inline-btn:hover {
+    background: var(--rt-pill-hover);
+    color: var(--rt-fg);
+}
+
+/* 长译文折叠与渐变遮罩 */
+.rt-clamped {
+    max-height: 260px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%) !important;
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%) !important;
+}
+
+.rt-expand-btn {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--rt-muted);
+    padding: 4px 10px;
+    margin: 4px 0 2px;
+    border-radius: 9999px;
+    background: var(--rt-pill-bg);
+    user-select: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.rt-expand-btn:hover {
+    background: var(--rt-pill-hover);
+    color: var(--rt-fg);
+}
+
+.rt-box[data-view="original"] .rt-trans-expand-btn {
+    display: none;
+}
+
+/* =====================================================================
+ * 译文容器（z-index 确保盖过 Shreddit 信息流整卡覆盖链接）
+ * ===================================================================== */
+.rt-box {
+    display: block;
+    position: relative;
+    z-index: 3;
+    isolation: isolate;
+    box-sizing: border-box;
+    margin: 6px 0 4px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    contain: layout style;
+    color: var(--rt-body-fg);
+    font-family: var(--rt-ff, var(--rt-font));
+    text-align: left;
+    transition: background-color .22s var(--rt-ease), border-color .22s var(--rt-ease),
+        padding .22s var(--rt-ease), margin .22s var(--rt-ease);
+}
+
+.rt-box[data-view="translation"] {
+    margin-top: 2px;
+}
+
+/* 评论内容器更紧凑贴合 Reddit 回复流 */
+.rt-box-comment {
+    margin: 6px 0 2px;
+}
+
+/* 帖子正文/图注分离译文框：紧跟原正文下方，无冗余顶栏 */
+.rt-box-body {
+    margin: 6px 0 4px;
+}
+.rt-box-body .rt-body-wrap {
+    margin-top: 0;
+}
+.rt-box-body[data-view="original"] {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------------------
+ * 外观 1（默认）：原生融入（native）
+ * 无左侧竖条，避免与 Reddit 评论折叠引导线冲突；纯靠字号层次与极淡分割线区分
+ * --------------------------------------------------------------------- */
+:root:not([data-rt-style]) .rt-box,
+:root[data-rt-style="native"] .rt-box {
+    padding: 6px 0 2px;
+    border-radius: 0;
+    border-top: 1px solid var(--rt-hairline);
+}
+
+:root:not([data-rt-style]) .rt-box[data-view="translation"],
+:root[data-rt-style="native"] .rt-box[data-view="translation"] {
+    padding-top: 2px;
+    border-top-color: transparent;
+}
+
+:root:not([data-rt-style]) .rt-box[data-view="original"],
+:root[data-rt-style="native"] .rt-box[data-view="original"] {
+    padding: 3px 0 1px;
+    border-top-color: transparent;
+}
+
+:root:not([data-rt-style]) .rt-box-body,
+:root[data-rt-style="native"] .rt-box-body {
+    padding: 6px 0 2px;
+    border-top: 1px dashed var(--rt-hairline);
+}
+
+:root:not([data-rt-style]) .rt-box-body[data-view="translation"],
+:root[data-rt-style="native"] .rt-box-body[data-view="translation"] {
+    padding-top: 0;
+    border-top-color: transparent;
+}
+
+/* ---------------------------------------------------------------------
+ * 外观 2：柔和卡片（card）
+ * 贴合 Reddit 次级表面卡片（12px 圆角、柔和灰底与极细描边）
+ * --------------------------------------------------------------------- */
+:root[data-rt-style="card"] .rt-box {
+    padding: 8px 12px 10px;
+    border-radius: 12px;
+    border-color: var(--rt-border);
+    background-color: var(--rt-surface-sub);
+}
+
+:root[data-rt-style="card"] .rt-box:hover {
+    border-color: rgba(var(--rt-fg-rgb), .18);
+}
+
+:root[data-rt-style="card"] .rt-box[data-state="loading"] {
+    overflow: hidden;
+}
+
+:root[data-rt-style="card"] .rt-box[data-state="loading"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 25%, rgba(var(--rt-fg-rgb), .045) 50%, transparent 75%);
+    transform: translateX(-100%);
+    animation: rt-card-sheen 1.8s var(--rt-ease) infinite;
+}
+
+:root[data-rt-style="card"] .rt-box[data-view="original"] {
+    padding: 5px 10px;
+    background-color: transparent;
+    border-color: var(--rt-hairline);
+}
+
+/* ---------------------------------------------------------------------
+ * 外观 3：引用线框（quote）
+ * 贴合 Reddit Markdown 引用风格：中性石板灰细线 + 极轻底衬
+ * --------------------------------------------------------------------- */
+:root[data-rt-style="quote"] .rt-box {
+    padding: 6px 10px 7px 12px;
+    border-radius: 0 8px 8px 0;
+    border-left: 2.5px solid var(--rt-quote-line);
+    background-color: var(--rt-quote-bg);
+}
+
+:root[data-rt-style="quote"] .rt-box:hover {
+    border-left-color: rgba(var(--rt-accent-rgb), .65);
+}
+
+:root[data-rt-style="quote"] .rt-box[data-state="loading"] {
+    animation: rt-quote-pulse 1.5s ease-in-out infinite;
+}
+
+:root[data-rt-style="quote"] .rt-box[data-view="original"] {
+    padding: 3px 8px 3px 10px;
+    background-color: transparent;
+}
+
+/* 状态反馈色 */
+.rt-box[data-state="error"] {
+    animation: rt-shake .36s ease;
+}
+:root[data-rt-style="card"] .rt-box[data-state="error"] {
+    border-color: rgba(var(--rt-danger-rgb), .42);
+}
+:root[data-rt-style="quote"] .rt-box[data-state="error"] {
+    border-left-color: rgb(var(--rt-danger-rgb));
+}
+:root[data-rt-style="card"] .rt-box[data-state="same"] {
+    border-color: rgba(var(--rt-success-rgb), .38);
+}
+:root[data-rt-style="quote"] .rt-box[data-state="same"] {
+    border-left-color: rgb(var(--rt-success-rgb));
+}
+
+/* =====================================================================
+ * 顶栏（低调克制的 Reddit 原生元信息栏）
+ * ===================================================================== */
+.rt-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 22px;
+    font-family: var(--rt-font);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--rt-muted);
+    user-select: none;
+}
+
+.rt-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--rt-muted);
+}
+
+.rt-brand .rt-icon {
+    flex: none;
+    color: var(--rt-muted);
+    opacity: .88;
+}
+
+.rt-brand-name {
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--rt-muted);
+}
+
+.rt-lang {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--rt-muted);
+    opacity: .85;
+}
+
+.rt-box[data-state="loading"] .rt-brand .rt-icon {
+    animation: rt-pulse 1.2s ease-in-out infinite;
+}
+.rt-box[data-state="error"] .rt-brand,
+.rt-box[data-state="error"] .rt-brand .rt-icon {
+    color: rgb(var(--rt-danger-rgb));
+    opacity: 1;
+}
+.rt-box[data-state="same"] .rt-brand .rt-icon {
+    color: rgb(var(--rt-success-rgb));
+    opacity: 1;
+}
+.rt-box[data-state="same"] .rt-brand .rt-icon path {
+    animation: rt-draw .45s .08s var(--rt-ease) both;
+}
+.rt-grow { flex: 1 1 auto; }
+
+/* 悬停快捷工具（Reddit 中性圆形 plain 按钮） */
+.rt-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex: 0 0 auto;
+    max-width: 0;
+    overflow: hidden;
+    margin-right: 0;
+    pointer-events: none;
+    transition: max-width .22s var(--rt-ease), margin-right .22s var(--rt-ease);
+}
+
+.rt-box:hover .rt-tools,
+.rt-box:focus-within .rt-tools {
+    max-width: 82px;
+    margin-right: 2px;
+    pointer-events: auto;
+}
+
+.rt-ibtn {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    cursor: pointer;
+    color: var(--rt-muted);
+}
+
+.rt-tools .rt-ibtn {
+    opacity: 0;
+    transform: translateX(4px);
+    transition: opacity .18s ease, transform .22s var(--rt-ease), background-color .14s ease, color .14s ease;
+}
+
+.rt-box:hover .rt-tools .rt-ibtn,
+.rt-box:focus-within .rt-tools .rt-ibtn { opacity: 1; transform: none; }
+.rt-box:hover .rt-tools .rt-ibtn:nth-child(2),
+.rt-box:focus-within .rt-tools .rt-ibtn:nth-child(2) { transition-delay: .03s, .03s, 0s, 0s; }
+.rt-box:hover .rt-tools .rt-ibtn:nth-child(3),
+.rt-box:focus-within .rt-tools .rt-ibtn:nth-child(3) { transition-delay: .06s, .06s, 0s, 0s; }
+
+@media (hover: none) {
+    .rt-tools { max-width: 82px; margin-right: 2px; pointer-events: auto; }
+    .rt-tools .rt-ibtn { opacity: .85; transform: none; }
+}
+
+.rt-ibtn:hover {
+    background-color: var(--rt-hover-bg);
+    color: var(--rt-fg);
+}
+.rt-ibtn:active { transform: scale(.92); }
+.rt-ibtn .rt-icon { transition: transform .35s var(--rt-ease); }
+.rt-ibtn[data-act="refresh"]:hover .rt-icon { transform: rotate(180deg); }
+.rt-ibtn[data-act="cfg"]:hover .rt-icon { transform: rotate(45deg); }
+.rt-ibtn.rt-ok { color: rgb(var(--rt-success-rgb)) !important; animation: rt-pop .36s var(--rt-spring); }
+
+/* 译文 / 对照 / 原文 柔和中性分段切换（贴合 Reddit 按钮质感） */
+.rt-tabs {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(3, 34px);
+    padding: 2px;
+    border-radius: 9999px;
+    background: var(--rt-pill-bg);
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+.rt-tab-ind {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: 34px;
+    border-radius: 9999px;
+    background: var(--rt-pill-active);
+    box-shadow: var(--rt-pill-shadow);
+    transform: translateX(calc(var(--rt-i, 0) * 34px));
+    transition: transform .26s var(--rt-ease);
+}
+
+.rt-tab {
+    all: unset;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    cursor: pointer;
+    text-align: center;
+    padding: 1px 0;
+    border-radius: 9999px;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--rt-muted);
+    transition: color .16s ease;
+}
+
+.rt-tab:hover { color: var(--rt-fg); }
+.rt-tab[aria-pressed="true"] {
+    color: var(--rt-fg);
+    font-weight: 600;
+}
+
+.rt-retry-link {
+    all: unset;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    color: var(--rt-fg);
+    background: var(--rt-pill-bg);
+    transition: background-color .15s ease;
+}
+.rt-retry-link:hover { background: var(--rt-pill-hover); }
+.rt-retry-link:active { transform: scale(.96); }
+
+/* 紧凑控制栏模式 */
+:root[data-rt-compact="on"] .rt-box[data-state="done"]:not([data-view="original"]) .rt-head {
+    min-height: 18px;
+}
+:root[data-rt-compact="on"] .rt-box[data-state="done"]:not([data-view="original"]) .rt-brand {
+    opacity: .58;
+    transition: opacity .18s ease;
+}
+:root[data-rt-compact="on"] .rt-box[data-state="done"]:not([data-view="original"]) .rt-tabs {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+}
+:root[data-rt-compact="on"] .rt-box[data-state="done"]:hover .rt-brand,
+:root[data-rt-compact="on"] .rt-box[data-state="done"]:focus-within .rt-brand,
+:root[data-rt-compact="on"] .rt-box[data-state="done"]:hover .rt-tabs,
+:root[data-rt-compact="on"] .rt-box[data-state="done"]:focus-within .rt-tabs {
+    opacity: 1;
+    pointer-events: auto;
+}
+@media (hover: none) {
+    :root[data-rt-compact="on"] .rt-box[data-state="done"]:not([data-view="original"]) .rt-tabs {
+        opacity: .9;
+        pointer-events: auto;
+    }
+}
+
+/* =====================================================================
+ * 译文正文与 Markdown 排版（贴合 Reddit Shreddit 字体层次）
+ * ===================================================================== */
+.rt-body-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    margin-top: 4px;
+    transition: grid-template-rows .26s var(--rt-ease), opacity .2s ease, margin .26s var(--rt-ease);
+}
+
+.rt-body-clip { min-height: 0; overflow: hidden; }
+.rt-box[data-view="original"] .rt-body-wrap { grid-template-rows: 0fr; opacity: 0; margin-top: 0; }
+.rt-box[data-view="original"] .rt-body-clip { visibility: hidden; transition: visibility 0s .26s; }
+
+.rt-body {
+    font-size: var(--rt-fs, 14px);
+    line-height: 1.54;
+    color: var(--rt-body-fg);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    user-select: text;
+    -webkit-user-select: text;
+    cursor: auto;
+    animation: rt-text-in .3s var(--rt-ease) both;
+}
+
+.rt-trans-title {
+    font-size: var(--rt-title-fs, 18px);
+    line-height: 1.34;
+    font-weight: 600;
+    color: var(--rt-fg);
+    margin-bottom: 4px;
+    letter-spacing: -.005em;
+}
+
+.rt-trans-title:last-child { margin-bottom: 0; }
+
+.rt-trans-title-link {
+    color: inherit !important;
+    text-decoration: none;
+}
+
+.rt-trans-title-link:hover { text-decoration: underline; }
+
+.rt-trans-md { margin-top: 4px; }
+.rt-box-body .rt-trans-md { margin-top: 0; }
+.rt-paragraph { margin: 0 0 8px; }
+.rt-paragraph:last-child { margin-bottom: 0; }
+
+.rt-heading {
+    margin: 10px 0 6px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--rt-fg);
+}
+
+.rt-blockquote {
+    margin: 6px 0;
+    padding: 2px 10px;
+    border-left: 2px solid var(--rt-quote-line);
+    color: var(--rt-muted);
+}
+
+.rt-list {
+    margin: 5px 0 8px 20px;
+    padding: 0;
+}
+
+.rt-code-block {
+    margin: 6px 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--rt-pill-bg);
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.rt-inline-code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--rt-pill-bg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em;
+}
+
+.rt-entity {
+    color: rgb(var(--rt-accent-ink-rgb, var(--rt-accent-rgb)));
+    text-decoration: none;
+}
+.rt-entity:hover { text-decoration: underline; }
+
+.rt-spoiler {
+    background: currentColor;
+    border-radius: 3px;
+    padding: 0 4px;
+    cursor: pointer;
+    user-select: none;
+}
+.rt-spoiler-revealed {
+    background: var(--rt-pill-bg);
+    user-select: text;
+}
+
+.rt-hr {
+    border: none;
+    border-top: 1px solid var(--rt-border);
+    margin: 10px 0;
+}
+
+/* =====================================================================
+ * Reddit 原生 Snackbar 风格 Toast 通知
+ * ===================================================================== */
+.rt-toast-host {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 2147483001;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .rt-toast-host { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+
+.rt-toast {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: min(92vw, 500px);
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--rt-toast-bg);
+    color: var(--rt-toast-fg);
+    border: 1px solid var(--rt-toast-border);
+    font: 600 13.5px/18px var(--rt-font);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+    animation: rt-toast-in .3s var(--rt-ease);
+}
+
+.rt-toast .rt-icon { flex: none; color: var(--rt-brand-orange); }
+.rt-toast[data-kind="off"] .rt-icon { color: #8ba2ad; }
+.rt-toast[data-kind="warn"] .rt-icon { color: #ff6b6b; }
+.rt-toast.rt-out { animation: rt-toast-out .22s ease-in forwards; }
